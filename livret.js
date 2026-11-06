@@ -11,8 +11,8 @@ const AMIS_ACTIVE = false;
 const LATE_CHECKOUT_ACTIVE = false;
 
 // Ouverture de l'espace balnéo (compte à rebours, onglet Services).
-// Date au format (année, mois - 1, jour) : 7 février 2027 à minuit.
-const BALNEO_OPENING = new Date(2027, 1, 7, 0, 0, 0);
+// Date au format (année, mois - 1, jour) : 15 février 2027 à minuit.
+const BALNEO_OPENING = new Date(2027, 1, 15, 0, 0, 0);
 
 const COTTAGES = {
   'falaise': { name: 'La Falaise', hero: 'images/falaise.png', wifi: 'Xiaomi_B2BC', box: 'tv', spa: 'heat' },
