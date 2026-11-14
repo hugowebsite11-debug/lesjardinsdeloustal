@@ -54,7 +54,7 @@
       img: 'images/reserve-africaine-de-sigean.jpg', hours: '9h30–18h (variable selon saison)', dest: 'Réserve Africaine de Sigean',
       desc: 'Plus grand parc zoologique animalier de France avec 3 800 animaux en semi-liberté. Une expérience de safari à quelques kilomètres de la mer.',
       tip: 'Arrivez dès l’ouverture : les animaux sont plus actifs à la fraîche.' },
-    { id: 'carcassonne', name: 'Cité de Carcassonne', short: 'Carcassonne', km: 55, time: '50 min', x: 66, y: 258, label: 'top', tint: '#c9b49a',
+    { id: 'carcassonne', name: 'Cité de Carcassonne', short: 'Carcassonne', km: 55, time: '40 min', x: 66, y: 258, label: 'top', tint: '#c9b49a',
       img: 'images/la-cite-medievale-de-carcassonne_g-deschamps-crt-occitanie.jpg', hours: 'Remparts libres · Château 10h–18h', dest: 'Cité de Carcassonne',
       desc: 'La plus grande cité médiévale fortifiée d’Europe, classée UNESCO. Remparts, tours, château comtal : une visite incontournable à une heure de route.',
       tip: 'Restez jusqu’à la nuit tombée : la Cité illuminée est magique.' },
