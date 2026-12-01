@@ -25,3 +25,17 @@ window.SEASONAL_BANNER = {
   linkText: 'Bons cadeaux',
   link: 'bons-cadeaux.html',
 };
+
+// Moteur de réservation MisterBooking (formulaire de réservation de la page d'accueil).
+// Les liens « Réserver » des pages contiennent aussi cette adresse.
+// Numéros des cottages chez MisterBooking (id_chambre_filtre) pour ouvrir directement le bon cottage.
+window.BOOKING = {
+  url: 'https://www.secure-direct-hotel-booking.com/module_booking_engine/index.php?id_etab=6e5744c148fad56c3e26afd726b85c79&langue=francais',
+  rooms: {
+    'Sous les pins 1': 49458,
+    'Sous les pins 2': 51315,
+    'Le Chalet Zen': 49457,
+    'La Falaise': 49455,
+    'La Bois Flottée': 49456,
+  },
+};

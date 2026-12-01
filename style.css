@@ -1762,6 +1762,10 @@ footer { border-top: 1px solid var(--border); padding: 4rem 2rem 2rem; }
     font-size: 0.62rem; color: rgba(240,235,224,.45);
     font-family: 'Inter', sans-serif; margin-left: 0.15rem;
   }
+  .mcb-price small {
+    font-size: 0.62rem; color: rgba(240,235,224,.45);
+    font-family: 'Inter', sans-serif; margin-right: 0.15rem;
+  }
   .mcb-btn {
     flex-shrink: 0;
     background: #2a4a2a; color: var(--cream);
@@ -2603,4 +2607,52 @@ html.has-promo .works-notice { top: calc(84px + var(--promo-h)); }
       linear-gradient(to bottom, rgba(11,18,11,.55) 0%, rgba(11,18,11,.35) 35%, rgba(11,18,11,.55) 75%, rgba(11,18,11,.9) 100%);
   }
   #localisation { background: linear-gradient(to bottom, var(--bg2) 0, var(--bg) 180px); }
+}
+
+/* ══════════════════════════════════════
+   PAGE RÉSERVER — moteur MisterBooking intégré (reserver.html)
+══════════════════════════════════════ */
+.book-main { padding: 7.5rem 0 3rem; }
+.book-head { text-align: center; max-width: 720px; margin: 0 auto 2rem; padding: 0 2rem; }
+.book-head .section-title { margin-bottom: .6rem; }
+.book-sub { font-size: .92rem; line-height: 1.7; color: rgba(240,235,224,.75); }
+.book-frame {
+  width: 100%; margin: 0;
+  background: #fff; border-top: 1px solid rgba(201,169,110,.55); border-bottom: 1px solid rgba(201,169,110,.55);
+}
+.book-frame iframe { display: block; width: 100%; height: 600px; border: 0; }
+.book-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 1200px; margin: 0 auto 1.2rem; }
+.book-chip {
+  font-family: 'Inter', sans-serif; font-size: .78rem; letter-spacing: .03em;
+  padding: .55rem 1.05rem; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--cream); border: 1px solid rgba(201,169,110,.45);
+  transition: background .2s, color .2s, border-color .2s;
+}
+.book-chip:hover { border-color: var(--gold); }
+.book-chip.is-active { background: var(--gold); color: #0b120b; border-color: var(--gold); font-weight: 600; }
+.book-help { text-align: center; margin-top: 1.2rem; font-size: .8rem; color: var(--muted); }
+.book-help a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.booking-page .mobile-sticky-cta { display: none !important; }
+/* Fond blanc : le moteur de réservation se fond dans la page */
+body.booking-page { background: #fff; }
+body.booking-page #navbar { background: rgba(16,28,16,.94) !important; }
+body.booking-page footer { background: var(--bg); }
+.booking-page .book-main { background: #fff; }
+.booking-page .book-head .section-label { color: #9a7b45; }
+.booking-page .book-head .section-title { color: var(--pine); }
+.booking-page .book-head .section-title em { color: #b08d52; }
+.booking-page .book-sub { color: #5d6b5d; }
+.booking-page .book-frame { border: 0; background: #fff; }
+.booking-page .book-chip { color: var(--pine); border-color: rgba(39,79,39,.3); }
+.booking-page .book-chip:hover { border-color: var(--pine); background: rgba(39,79,39,.05); }
+.booking-page .book-chip.is-active { background: var(--pine); color: #fff; border-color: var(--pine); }
+.booking-page .book-help { color: #6f7a6f; padding: 0 1rem; }
+.booking-page .book-help a { color: var(--pine); }
+@media (max-width: 768px) {
+  .book-main { padding: 5.6rem 0 2rem; }
+  .book-head { margin-bottom: 1.2rem; padding: 0 1rem; }
+  .book-sub { font-size: .84rem; }
+  .book-chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 0 1rem .2rem; scrollbar-width: none; }
+  .book-chips::-webkit-scrollbar { display: none; }
+  .book-chip { flex-shrink: 0; font-size: .74rem; padding: .5rem .9rem; }
 }

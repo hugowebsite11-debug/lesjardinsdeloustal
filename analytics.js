@@ -23,7 +23,7 @@
     if (!a || a.hasAttribute('data-umami-event')) return;
     var href = a.getAttribute('href') || '';
     var name = null;
-    if (href.indexOf('direct-book.com') !== -1) name = 'Réserver';
+    if (href.indexOf('reserver.html') === 0 || href.indexOf('secure-direct-hotel-booking.com') !== -1) name = 'Réserver';
     else if (href.indexOf('tel:') === 0) name = 'Appel téléphone';
     else if (href.indexOf('mailto:') === 0) name = 'Email';
     else if (href.indexOf('wa.me') !== -1 || href.indexOf('whatsapp') !== -1) name = 'WhatsApp';

@@ -9,6 +9,7 @@ Site vitrine + livrets d'accueil numériques pour des cottages de location à Na
 - Téléphone : 07 61 50 75 50 — Email : lesjardinsdeloustal@gmail.com
 - Adresse : 21 Impasse Hélène Boucher, 11100 Narbonne
 - 5 cottages : La Falaise, Le Chalet Zen, Sous les Pins 1, Sous les Pins 2, La Bois Flottée (chacun a sa page `*.html` sur le site principal)
+- Réservation en ligne : moteur **MisterBooking** (`secure-direct-hotel-booking.com`, adresse et numéros des cottages dans `site-config.js` → `BOOKING`). Tous les boutons « Réserver » mènent à `reserver.html`, qui intègre le moteur en iframe (avec des boutons pour changer de cottage). Les boutons propres à un cottage ajoutent `?id_chambre_filtre=<numéro>` ; le formulaire de l'accueil transmet `date_deb` (JJ/MM/AAAA), `nb_nuit`, `nb_adulte`. SiteMinder (direct-book.com) n'est plus utilisé
 
 ## Livret d'accueil numérique (`livret.html` + `livret.css` + `livret.js`)
 Page **cachée** (non liée dans le menu, `noindex`), accessible uniquement via QR code / URL directe, format mobile uniquement même sur grand écran. PWA installable, fonctionne hors-ligne (`sw-livret.js`).
