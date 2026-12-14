@@ -1221,6 +1221,15 @@ footer { border-top: 1px solid var(--border); padding: 4rem 2rem 2rem; }
 }
 
 .ns-service-card .service-icon { margin-bottom: 1rem; }
+.ns-service-card .service-emoji {
+  width: 58px; height: 58px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.75rem; line-height: 1;
+  background: radial-gradient(circle at 35% 30%, rgba(224,196,138,.28), rgba(201,169,110,.08) 70%);
+  border: 1px solid rgba(201,169,110,.35);
+  box-shadow: 0 6px 18px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.08);
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
 .ns-service-card h3 { font-family: 'Playfair Display', serif; font-size: .97rem; margin-bottom: .4rem; }
 .ns-service-card p { font-size: .79rem; color: var(--muted); line-height: 1.65; }
 
@@ -2180,10 +2189,10 @@ footer { border-top: 1px solid var(--border); padding: 4rem 2rem 2rem; }
   transform: translateX(-50%) translateY(0);
   transition: transform .45s cubic-bezier(.2,.8,.2,1), background .35s ease, box-shadow .35s ease, border-color .35s ease !important;
 }
+/* Au défilement : la capsule reste en verre transparent et flou (pas de fond vert) */
 #navbar.scrolled {
-  background: rgba(12,22,13,.72) !important;
-  border-color: rgba(201,169,110,.35) !important;
-  box-shadow: 0 14px 40px rgba(0,0,0,.38) !important;
+  background: rgba(12,22,13,.32) !important;
+  border-color: rgba(201,169,110,.22) !important;
 }
 #navbar.nav-hidden { transform: translateX(-50%) translateY(calc(-100% - 22px)); }
 
@@ -2340,41 +2349,8 @@ footer { border-top: 1px solid var(--border); padding: 4rem 2rem 2rem; }
 #navbar .nav-logo-scroll img { height: 32px; }
 
 @media (max-width: 768px) {
-  #navbar {
-    height: 56px !important;
-    background: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
-  }
-  /* Le fond et le liseré de la capsule, découpés autour du logo */
-  #navbar::before {
-    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: rgba(12,22,13,.32);
-    border: 1px solid rgba(201,169,110,.22);
-    -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-    -webkit-mask-image: url('images/logo-nav-mask.png'), linear-gradient(#000, #000);
-            mask-image: url('images/logo-nav-mask.png'), linear-gradient(#000, #000);
-    -webkit-mask-position: center, 0 0; mask-position: center, 0 0;
-    -webkit-mask-size: 80px 66px, 100% 100%; mask-size: 80px 66px, 100% 100%;
-    -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-    -webkit-mask-composite: xor; mask-composite: exclude;
-    transition: background .35s ease, border-color .35s ease;
-  }
-  #navbar.scrolled::before { background: rgba(12,22,13,.72); border-color: rgba(201,169,110,.35); }
-  /* Liseré doré qui suit le contour du logo */
-  #navbar::after {
-    content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: url('images/logo-nav-ring.png') center / 80px 66px no-repeat;
-    opacity: .55; transition: opacity .35s ease;
-  }
-  #navbar.scrolled::after { opacity: .75; }
-  /* Logo : blanc, exactement la hauteur de la capsule */
-  #navbar .nav-logo-scroll img { height: 56px !important; filter: none !important; }
-
-  /* Accueil, tant que le logo n'a pas rejoint l'en-tête : capsule entière, sans découpe */
-  html.logo-morph #navbar:not(.logo-docked)::before { -webkit-mask-image: none; mask-image: none; }
-  html.logo-morph #navbar:not(.logo-docked)::after { opacity: 0; }
+  /* Téléphone : capsule en verre simple, logo normal au centre */
+  #navbar .nav-logo-scroll img { height: 40px !important; filter: none !important; }
 }
 /* Logo de la photo d'accueil : version recadrée, même taille visible qu'avant */
 .hero-logo-img { max-width: 149px; margin-top: 1.1rem; margin-bottom: 1.6rem; }
@@ -2621,7 +2597,7 @@ html.has-promo .works-notice { top: calc(84px + var(--promo-h)); }
   background: #fff; border-top: 1px solid rgba(201,169,110,.55); border-bottom: 1px solid rgba(201,169,110,.55);
 }
 .book-frame iframe { display: block; width: 100%; height: 600px; border: 0; }
-.book-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 1200px; margin: 0 auto 1.2rem; }
+.book-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; max-width: 1200px; margin: 0 auto; }
 .book-chip {
   font-family: 'Inter', sans-serif; font-size: .78rem; letter-spacing: .03em;
   padding: .55rem 1.05rem; border-radius: 999px; cursor: pointer;
@@ -2633,23 +2609,29 @@ html.has-promo .works-notice { top: calc(84px + var(--promo-h)); }
 .book-help { text-align: center; margin-top: 1.2rem; font-size: .8rem; color: var(--muted); }
 .book-help a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .booking-page .mobile-sticky-cta { display: none !important; }
-/* Fond blanc : le moteur de réservation se fond dans la page */
+/* Fond blanc pour le moteur ; en haut, le vert du site qui fond doucement vers le blanc (courbe adoucie, pas linéaire) */
 body.booking-page { background: #fff; }
-body.booking-page #navbar { background: rgba(16,28,16,.94) !important; }
 body.booking-page footer { background: var(--bg); }
-.booking-page .book-main { background: #fff; }
-.booking-page .book-head .section-label { color: #9a7b45; }
-.booking-page .book-head .section-title { color: var(--pine); }
-.booking-page .book-head .section-title em { color: #b08d52; }
-.booking-page .book-sub { color: #5d6b5d; }
+.booking-page .book-main { padding-top: 0; background: #fff; }
+.book-top {
+  padding: 7.5rem 0 150px;
+  background: linear-gradient(to bottom,
+    var(--bg) 0,
+    var(--bg) calc(100% - 170px),
+    rgb(36,52,36)    calc(100% - 144px),
+    rgb(72,84,72)    calc(100% - 119px),
+    rgb(121,131,121) calc(100% - 93px),
+    rgb(175,181,175) calc(100% - 68px),
+    rgb(221,224,221) calc(100% - 42px),
+    rgb(249,250,249) calc(100% - 17px),
+    #fff 100%);
+}
 .booking-page .book-frame { border: 0; background: #fff; }
-.booking-page .book-chip { color: var(--pine); border-color: rgba(39,79,39,.3); }
-.booking-page .book-chip:hover { border-color: var(--pine); background: rgba(39,79,39,.05); }
-.booking-page .book-chip.is-active { background: var(--pine); color: #fff; border-color: var(--pine); }
 .booking-page .book-help { color: #6f7a6f; padding: 0 1rem; }
 .booking-page .book-help a { color: var(--pine); }
 @media (max-width: 768px) {
-  .book-main { padding: 5.6rem 0 2rem; }
+  .book-main { padding: 0 0 2rem; }
+  .book-top { padding: 5.6rem 0 110px; }
   .book-head { margin-bottom: 1.2rem; padding: 0 1rem; }
   .book-sub { font-size: .84rem; }
   .book-chips { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 0 1rem .2rem; scrollbar-width: none; }
