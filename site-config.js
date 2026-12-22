@@ -21,8 +21,15 @@ window.SEASONAL_BANNER = {
   id: 'noel',                                         // changer l'id pour qu'une nouvelle campagne réapparaisse
   start: '11-15',                                     // du 15 novembre…
   end: '12-31',                                       // …au 31 décembre (inclus)
+  // Texte en français ; ajoutez text_en / text_es / text_nl (et linkText_…) pour les pages traduites
   text: '🎄 Offrez un séjour sous les pins pour Noël',
   linkText: 'Bons cadeaux',
+  text_en: '🎄 Give a stay under the pines for Christmas',
+  linkText_en: 'Gift vouchers',
+  text_es: '🎄 Regala una estancia bajo los pinos por Navidad',
+  linkText_es: 'Tarjetas regalo',
+  text_nl: '🎄 Geef een verblijf onder de pijnbomen cadeau voor kerst',
+  linkText_nl: 'Cadeaubonnen',
   link: 'bons-cadeaux.html',
 };
 
@@ -31,6 +38,8 @@ window.SEASONAL_BANNER = {
 // Numéros des cottages chez MisterBooking (id_chambre_filtre) pour ouvrir directement le bon cottage.
 window.BOOKING = {
   url: 'https://www.secure-direct-hotel-booking.com/module_booking_engine/index.php?id_etab=6e5744c148fad56c3e26afd726b85c79&langue=francais',
+  // Langue du moteur sur les pages traduites (remplace « langue=francais » dans l'adresse ci-dessus)
+  langues: { en: 'anglais', es: 'espagnol', nl: 'neerlandais' },
   rooms: {
     'Sous les pins 1': 49458,
     'Sous les pins 2': 51315,
@@ -39,3 +48,9 @@ window.BOOKING = {
     'La Bois Flottée': 49456,
   },
 };
+
+// Pages traduites : moteur de réservation dans la langue de la page
+(function () {
+  var B = window.BOOKING, l = (document.documentElement.lang || 'fr').slice(0, 2);
+  if (B.langues && B.langues[l]) B.url = B.url.replace('langue=francais', 'langue=' + B.langues[l]);
+})();

@@ -19,17 +19,23 @@
   const inPeriod = start <= end ? (today >= start && today <= end) : (today >= start || today <= end);
   if (!inPeriod && !forced) return;
 
+  // Pages traduites : text_en / linkText_en… dans site-config.js (sinon texte français)
+  const lang = (document.documentElement.lang || 'fr').slice(0, 2);
+  const L = {
+    fr: ['Offre du moment', 'Fermer'], en: ['Current offer', 'Close'],
+    es: ['Oferta del momento', 'Cerrar'], nl: ['Actuele aanbieding', 'Sluiten'],
+  }[lang] || ['Offre du moment', 'Fermer'];
   const bar = document.createElement('div');
   bar.className = 'promo-banner';
   bar.setAttribute('role', 'region');
-  bar.setAttribute('aria-label', 'Offre du moment');
+  bar.setAttribute('aria-label', L[0]);
   bar.innerHTML = `
     <a class="promo-banner-link" href="${cfg.link}">
-      <span>${cfg.text}</span>
+      <span>${cfg['text_' + lang] || cfg.text}</span>
       <span class="promo-banner-arrow" aria-hidden="true">→</span>
-      <strong>${cfg.linkText}</strong>
+      <strong>${cfg['linkText_' + lang] || cfg.linkText}</strong>
     </a>
-    <button class="promo-banner-close" type="button" aria-label="Fermer">✕</button>
+    <button class="promo-banner-close" type="button" aria-label="${L[1]}">✕</button>
   `;
   document.body.prepend(bar);
   document.documentElement.classList.add('has-promo');

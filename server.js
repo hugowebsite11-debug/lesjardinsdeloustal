@@ -20,6 +20,25 @@ const mimeTypes = {
 
 http.createServer((req, res) => {
   const urlPath = req.url.split('?')[0]; // strip query string
+  // Dossiers de langue (/en/, /es/, /nl/) : servir leur index.html, avec la barre finale
+  // (sinon les liens relatifs des pages traduites mèneraient aux pages françaises)
+  const dir = '.' + urlPath.replace(/\/+$/, '');
+  if (urlPath.length > 1 && fs.existsSync(dir) && fs.statSync(dir).isDirectory() && fs.existsSync(dir + '/index.html')) {
+    if (!urlPath.endsWith('/')) {
+      res.writeHead(301, { 'Location': urlPath + '/' + req.url.slice(urlPath.length) });
+      res.end();
+      return;
+    }
+    req.url = urlPath + 'index.html' + req.url.slice(urlPath.length);
+    return serve(req, res);
+  }
+  return serve(req, res);
+}).listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+});
+
+function serve(req, res) {
+  const urlPath = req.url.split('?')[0];
   // /bons-cadeaux/ → /bons-cadeaux (sinon les chemins relatifs des images/CSS cassent)
   if (urlPath.length > 1 && urlPath.endsWith('/')) {
     const query = req.url.slice(urlPath.length);
@@ -54,6 +73,4 @@ http.createServer((req, res) => {
     res.writeHead(200, headers);
     res.end(data);
   });
-}).listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+}

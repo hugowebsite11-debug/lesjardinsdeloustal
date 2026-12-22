@@ -27,42 +27,94 @@
   // x / y : position sur la carte (viewBox 600 × 600) — label : côté du nom — tint : lavis aquarelle
   const PLACES = [
     { id: 'buffets', name: 'Les Grands Buffets', short: 'Les Grands Buffets', km: 5, time: '8 min', x: 402, y: 270, label: 'top', tint: '#d9a95f',
-      img: 'images/grands-buffets.jpg', hours: 'Déjeuner & dîner · horaires selon saison', dest: 'Les Grands Buffets, Narbonne',
+      img: '/images/grands-buffets.jpg', hours: 'Déjeuner & dîner · horaires selon saison', dest: 'Les Grands Buffets, Narbonne',
       desc: 'Le plus grand buffet de France, à volonté, à quelques minutes de vos cottages : plus de 120 plats et un chariot de fromages mémorable.',
       tip: 'Réservez plusieurs semaines à l’avance… et gardez une place pour le chariot de fromages !' },
     { id: 'etangs', name: 'Étangs & flamants roses', short: 'Les étangs', km: 5, time: '10 min', x: 343, y: 398, label: 'right', tint: '#e8a3a3',
-      img: 'images/bages.jpg', hours: 'Accès libre, toute l’année', dest: 'Bages, Aude',
+      img: '/images/bages.jpg', hours: 'Accès libre, toute l’année', dest: 'Bages, Aude',
       desc: 'Les étangs de Bages et de Sigean abritent des colonies de flamants roses tout au long de l’année. Un spectacle naturel unique à deux pas du domaine.',
       tip: 'Allez-y en fin de journée : au coucher du soleil, les flamants se reflètent dans l’étang. Le village de Bages vaut le détour.' },
     { id: 'canal', name: 'Canal du Midi', short: 'Canal du Midi', km: 10, time: '15 min', x: 279, y: 165, label: 'top', tint: '#8fbcb4',
-      img: 'images/canal-midi.webp', hours: 'Accès libre', dest: 'Canal du Midi, Sallèles-d’Aude',
+      img: '/images/canal-midi.webp', hours: 'Accès libre', dest: 'Canal du Midi, Sallèles-d’Aude',
       desc: 'Classé au patrimoine mondial de l’UNESCO. Promenades à vélo sous les platanes, croisières fluviales, villages de caractère au fil de l’eau.',
       tip: 'Suivez le chemin de halage jusqu’au Somail : sa librairie ancienne est un vrai trésor.' },
     { id: 'fontfroide', name: 'Abbaye de Fontfroide', short: 'Fontfroide', km: 14, time: '20 min', x: 164, y: 384, label: 'bottom', tint: '#d7b98a',
-      img: 'images/abbaye-fontfroide2020-01-15site1-1579088319.webp', hours: '10h–17h (variable selon saison)', dest: 'Abbaye de Fontfroide',
+      img: '/images/abbaye-fontfroide2020-01-15site1-1579088319.webp', hours: '10h–17h (variable selon saison)', dest: 'Abbaye de Fontfroide',
       desc: 'Abbaye cistercienne du XIIe siècle nichée dans un écrin de cyprès et de vignes. Architecture remarquable, jardins à la française, visites guidées.',
       tip: 'Venez le matin, quand le cloître est encore silencieux. Au printemps, la roseraie est magnifique.' },
     { id: 'plages', name: 'Plages de Narbonne', short: 'Les plages', km: 15, time: '20 min', x: 458, y: 302, label: 'bottom', tint: '#9cc6cf',
-      img: 'images/plage-narbonne.jpg', hours: 'Accès libre', dest: 'Narbonne-Plage',
+      img: '/images/plage-narbonne.jpg', hours: 'Accès libre', dest: 'Narbonne-Plage',
       desc: 'Plusieurs kilomètres de sable fin entre la Méditerranée et les étangs. Narbonne-Plage et Saint-Pierre-la-Mer, idéales pour une journée au soleil.',
       tip: 'Pour plus de calme, filez vers Saint-Pierre-la-Mer et son gouffre de l’Œil Doux, un lac turquoise au milieu des pins.' },
     { id: 'corbieres', name: 'Vignobles des Corbières', short: 'Corbières', km: 20, time: '25 min', x: 122, y: 327, label: 'top', tint: '#b78aa6',
-      img: 'images/les-vignobles-a-vincent-photographie.webp', hours: 'Dégustations 10h–18h', dest: 'Boutenac, Corbières',
+      img: '/images/les-vignobles-a-vincent-photographie.webp', hours: 'Dégustations 10h–18h', dest: 'Boutenac, Corbières',
       desc: 'Route des vins AOC Corbières à travers un paysage de garrigue et de calanques. Nombreuses caves ouvertes à la dégustation en toute saison.',
       tip: 'Poussez la porte d’une petite cave familiale : l’accueil y est toujours chaleureux.' },
     { id: 'sigean', name: 'Réserve Africaine de Sigean', short: 'Réserve de Sigean', km: 25, time: '25 min', x: 313, y: 500, label: 'right', tint: '#dcb56e',
-      img: 'images/reserve-africaine-de-sigean.jpg', hours: '9h30–18h (variable selon saison)', dest: 'Réserve Africaine de Sigean',
+      img: '/images/reserve-africaine-de-sigean.jpg', hours: '9h30–18h (variable selon saison)', dest: 'Réserve Africaine de Sigean',
       desc: 'Plus grand parc zoologique animalier de France avec 3 800 animaux en semi-liberté. Une expérience de safari à quelques kilomètres de la mer.',
       tip: 'Arrivez dès l’ouverture : les animaux sont plus actifs à la fraîche.' },
     { id: 'carcassonne', name: 'Cité de Carcassonne', short: 'Carcassonne', km: 55, time: '40 min', x: 66, y: 258, label: 'top', tint: '#c9b49a',
-      img: 'images/la-cite-medievale-de-carcassonne_g-deschamps-crt-occitanie.jpg', hours: 'Remparts libres · Château 10h–18h', dest: 'Cité de Carcassonne',
+      img: '/images/la-cite-medievale-de-carcassonne_g-deschamps-crt-occitanie.jpg', hours: 'Remparts libres · Château 10h–18h', dest: 'Cité de Carcassonne',
       desc: 'La plus grande cité médiévale fortifiée d’Europe, classée UNESCO. Remparts, tours, château comtal : une visite incontournable à une heure de route.',
       tip: 'Restez jusqu’à la nuit tombée : la Cité illuminée est magique.' },
     { id: 'espagne', name: 'Espagne · Costa Brava', short: 'Costa Brava', km: 75, time: '1 h', x: 367, y: 560, label: 'left', tint: '#e4b27a',
-      img: 'images/palafrugell-girona-s144973225.avif', hours: 'Frontière ouverte 24h/24', dest: 'Figueres, Espagne',
+      img: '/images/palafrugell-girona-s144973225.avif', hours: 'Frontière ouverte 24h/24', dest: 'Figueres, Espagne',
       desc: 'La frontière espagnole à moins d’une heure : Figueres et le musée Dalí, Cadaqués et ses criques, la Costa Brava à portée de journée.',
       tip: 'Cadaqués au coucher du soleil, puis un dîner de tapas : la journée parfaite.' },
   ];
+
+  /* ── Traductions (pages /en/, /es/, /nl/ : langue lue dans <html lang>) ── */
+  const LANG = (document.documentElement.lang || 'fr').slice(0, 2);
+  const UI = {
+    fr: { sea: 'Mer Méditerranée', title: 'Depuis votre <em>terrasse</em>…', sub: 'Nos escapades préférées', note: 'Carte illustrative, pas à l’échelle · touchez un lieu pour le découvrir', tip: 'Le conseil de l’Oustal', go: 'Itinéraire', close: 'Fermer', prev: 'Lieu précédent', next: 'Lieu suivant', drive: (t) => `≈ ${t} en voiture`, h: '1 H' },
+    en: { sea: 'Mediterranean Sea', title: 'From your <em>terrace</em>…', sub: 'Our favourite day trips', note: 'Illustrated map, not to scale · tap a place to discover it', tip: 'Our tip', go: 'Directions', close: 'Close', prev: 'Previous place', next: 'Next place', drive: (t) => `≈ ${t} by car`, h: '1 HR' },
+    es: { sea: 'Mar Mediterráneo', title: 'Desde tu <em>terraza</em>…', sub: 'Nuestras escapadas favoritas', note: 'Mapa ilustrativo, no a escala · toca un lugar para descubrirlo', tip: 'El consejo de l’Oustal', go: 'Cómo llegar', close: 'Cerrar', prev: 'Lugar anterior', next: 'Lugar siguiente', drive: (t) => `≈ ${t} en coche`, h: '1 H' },
+    nl: { sea: 'Middellandse Zee', title: 'Vanaf uw <em>terras</em>…', sub: 'Onze favoriete uitstapjes', note: 'Illustratieve kaart, niet op schaal · tik op een plek om meer te ontdekken', tip: 'Onze tip', go: 'Route', close: 'Sluiten', prev: 'Vorige plek', next: 'Volgende plek', drive: (t) => `≈ ${t} met de auto`, h: '1 U' },
+  };
+  const T = UI[LANG] || UI.fr;
+  // [name, short, hours, desc, tip] par lieu
+  const PLACES_I18N = {
+    en: {
+      buffets: ['Les Grands Buffets', 'Les Grands Buffets', 'Lunch & dinner · hours vary by season', 'The largest all-you-can-eat buffet in France, just minutes from your cottage: more than 120 dishes and an unforgettable cheese trolley.', 'Book several weeks ahead… and save room for the cheese trolley!'],
+      etangs: ['Lagoons & pink flamingos', 'The lagoons', 'Open access, all year round', 'The Bages and Sigean lagoons are home to colonies of pink flamingos all year round. A unique natural spectacle right next to the estate.', 'Go late in the day: at sunset, the flamingos are reflected in the lagoon. The village of Bages is well worth a stop.'],
+      canal: ['Canal du Midi', 'Canal du Midi', 'Open access', 'A UNESCO World Heritage Site. Bike rides under the plane trees, river cruises and charming villages along the water.', 'Follow the towpath to Le Somail: its antique bookshop is a real treasure.'],
+      fontfroide: ['Fontfroide Abbey', 'Fontfroide', '10am–5pm (varies by season)', 'A 12th-century Cistercian abbey set among cypress trees and vines. Remarkable architecture, formal French gardens and guided tours.', 'Come in the morning, while the cloister is still quiet. In spring, the rose garden is magnificent.'],
+      plages: ['Narbonne beaches', 'The beaches', 'Open access', 'Miles of fine sand between the Mediterranean and the lagoons. Narbonne-Plage and Saint-Pierre-la-Mer are perfect for a day in the sun.', 'For more peace and quiet, head to Saint-Pierre-la-Mer and its Gouffre de l’Œil Doux, a turquoise lake among the pines.'],
+      corbieres: ['Corbières vineyards', 'Corbières', 'Tastings 10am–6pm', 'The AOC Corbières wine route through a landscape of scrubland and rocky gorges. Plenty of wineries open for tastings all year round.', 'Step into a small family winery: you’ll always get a warm welcome.'],
+      sigean: ['Sigean African Safari Park', 'Sigean Safari Park', '9:30am–6pm (varies by season)', 'France’s largest wildlife park, with 3,800 animals roaming semi-free. A safari experience just a few miles from the sea.', 'Arrive at opening time: the animals are more active while it’s cool.'],
+      carcassonne: ['Cité de Carcassonne', 'Carcassonne', 'Ramparts open access · Castle 10am–6pm', 'The largest fortified medieval city in Europe, a UNESCO World Heritage Site. Ramparts, towers and the Count’s castle: a must-see.', 'Stay until nightfall: the illuminated Cité is magical.'],
+      espagne: ['Spain · Costa Brava', 'Costa Brava', 'Border open 24/7', 'The Spanish border is less than an hour away: Figueres and the Dalí museum, Cadaqués and its coves, the Costa Brava within a day trip.', 'Cadaqués at sunset, then a tapas dinner: the perfect day.'],
+    },
+    es: {
+      buffets: ['Les Grands Buffets', 'Les Grands Buffets', 'Comida y cena · horario según temporada', 'El bufé libre más grande de Francia, a pocos minutos de tu cottage: más de 120 platos y un carro de quesos memorable.', 'Reserva con varias semanas de antelación… ¡y deja sitio para el carro de quesos!'],
+      etangs: ['Estanques y flamencos rosas', 'Los estanques', 'Acceso libre, todo el año', 'Los estanques de Bages y Sigean albergan colonias de flamencos rosas durante todo el año. Un espectáculo natural único junto a la finca.', 'Ve al final del día: al atardecer, los flamencos se reflejan en el agua. El pueblo de Bages merece una parada.'],
+      canal: ['Canal du Midi', 'Canal du Midi', 'Acceso libre', 'Patrimonio Mundial de la UNESCO. Paseos en bici bajo los plátanos, cruceros fluviales y pueblos con encanto junto al agua.', 'Sigue el camino de sirga hasta Le Somail: su librería antigua es un auténtico tesoro.'],
+      fontfroide: ['Abadía de Fontfroide', 'Fontfroide', '10:00–17:00 (según temporada)', 'Abadía cisterciense del siglo XII entre cipreses y viñedos. Arquitectura extraordinaria, jardines a la francesa y visitas guiadas.', 'Ven por la mañana, cuando el claustro aún está en silencio. En primavera, la rosaleda es preciosa.'],
+      plages: ['Playas de Narbona', 'Las playas', 'Acceso libre', 'Kilómetros de arena fina entre el Mediterráneo y los estanques. Narbonne-Plage y Saint-Pierre-la-Mer, ideales para un día de sol.', 'Para más tranquilidad, ve a Saint-Pierre-la-Mer y su Gouffre de l’Œil Doux, un lago turquesa entre pinos.'],
+      corbieres: ['Viñedos de Corbières', 'Corbières', 'Catas 10:00–18:00', 'La ruta del vino AOC Corbières por un paisaje de monte bajo y gargantas. Muchas bodegas abiertas para catas en cualquier época.', 'Entra en una pequeña bodega familiar: la acogida siempre es cálida.'],
+      sigean: ['Reserva Africana de Sigean', 'Reserva de Sigean', '9:30–18:00 (según temporada)', 'El mayor parque de animales de Francia, con 3.800 animales en semilibertad. Un safari a pocos kilómetros del mar.', 'Llega a la apertura: los animales están más activos con el fresco.'],
+      carcassonne: ['Ciudadela de Carcasona', 'Carcasona', 'Murallas de acceso libre · Castillo 10:00–18:00', 'La mayor ciudad medieval amurallada de Europa, Patrimonio de la UNESCO. Murallas, torres y castillo condal: una visita imprescindible.', 'Quédate hasta que anochezca: la Ciudadela iluminada es mágica.'],
+      espagne: ['España · Costa Brava', 'Costa Brava', 'Frontera abierta 24 h', 'La frontera española a menos de una hora: Figueres y el museo Dalí, Cadaqués y sus calas, la Costa Brava en una excursión de un día.', 'Cadaqués al atardecer y luego una cena de tapas: el día perfecto.'],
+    },
+    nl: {
+      buffets: ['Les Grands Buffets', 'Les Grands Buffets', 'Lunch & diner · openingstijden per seizoen', 'Het grootste all-you-can-eat-buffet van Frankrijk, op een paar minuten van uw cottage: meer dan 120 gerechten en een onvergetelijke kaaswagen.', 'Reserveer een paar weken van tevoren… en houd plaats over voor de kaaswagen!'],
+      etangs: ['Meren & roze flamingo’s', 'De meren', 'Vrij toegankelijk, het hele jaar', 'In de meren van Bages en Sigean leven het hele jaar door kolonies roze flamingo’s. Een uniek natuurschouwspel vlak bij het domein.', 'Ga aan het eind van de dag: bij zonsondergang spiegelen de flamingo’s zich in het water. Het dorpje Bages is een omweg waard.'],
+      canal: ['Canal du Midi', 'Canal du Midi', 'Vrij toegankelijk', 'UNESCO-werelderfgoed. Fietstochten onder de platanen, rondvaarten en karaktervolle dorpjes langs het water.', 'Volg het jaagpad naar Le Somail: de antiquarische boekwinkel daar is een echte schat.'],
+      fontfroide: ['Abdij van Fontfroide', 'Fontfroide', '10.00–17.00 uur (verschilt per seizoen)', 'Cisterciënzerabdij uit de 12e eeuw tussen cipressen en wijngaarden. Prachtige architectuur, Franse tuinen en rondleidingen.', 'Kom ’s ochtends, als de kloostergang nog stil is. In het voorjaar is de rozentuin prachtig.'],
+      plages: ['Stranden van Narbonne', 'De stranden', 'Vrij toegankelijk', 'Kilometers fijn zand tussen de Middellandse Zee en de meren. Narbonne-Plage en Saint-Pierre-la-Mer zijn ideaal voor een dagje zon.', 'Zoekt u meer rust? Ga naar Saint-Pierre-la-Mer en de Gouffre de l’Œil Doux, een turquoise meer tussen de pijnbomen.'],
+      corbieres: ['Wijngaarden van de Corbières', 'Corbières', 'Proeverijen 10.00–18.00 uur', 'De wijnroute van de AOC Corbières door een landschap van garrigue en kloven. Veel wijnhuizen het hele jaar open voor proeverijen.', 'Stap binnen bij een klein familiewijnhuis: het onthaal is er altijd hartelijk.'],
+      sigean: ['Réserve Africaine de Sigean', 'Safaripark Sigean', '9.30–18.00 uur (verschilt per seizoen)', 'Het grootste dierenpark van Frankrijk, met 3.800 dieren in semi-vrijheid. Een safari op een paar kilometer van zee.', 'Kom bij de opening: in de koelte zijn de dieren actiever.'],
+      carcassonne: ['Cité van Carcassonne', 'Carcassonne', 'Vestingmuren vrij toegankelijk · Kasteel 10.00–18.00 uur', 'De grootste versterkte middeleeuwse stad van Europa, UNESCO-werelderfgoed. Vestingmuren, torens en het grafelijk kasteel: een must.', 'Blijf tot het donker wordt: de verlichte Cité is magisch.'],
+      espagne: ['Spanje · Costa Brava', 'Costa Brava', 'Grens 24/7 open', 'De Spaanse grens op minder dan een uur: Figueres en het Dalí-museum, Cadaqués en zijn baaitjes, de Costa Brava als dagtocht.', 'Cadaqués bij zonsondergang, daarna tapas eten: de perfecte dag.'],
+    },
+  };
+
+  const tr = PLACES_I18N[LANG];
+  if (tr) PLACES.forEach((p) => {
+    const t = tr[p.id];
+    if (t) [p.name, p.short, p.hours, p.desc, p.tip] = t;
+  });
 
   const pct = (v) => (v / 600 * 100).toFixed(3) + '%';
   const mapsUrl = (p) => 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(ORIGIN) +
@@ -123,9 +175,9 @@
           </g>
           <text class="xmap-ring-label" x="232" y="424">15 MIN</text>
           <text class="xmap-ring-label" x="202" y="476">30 MIN</text>
-          <text class="xmap-ring-label" x="165" y="541">1 H</text>
+          <text class="xmap-ring-label" x="165" y="541">${T.h}</text>
           <text class="xmap-compass-n" x="56" y="507">N</text>
-          <text class="xmap-sea-label" x="555" y="300" transform="rotate(90 555 300)">Mer Méditerranée</text>
+          <text class="xmap-sea-label" x="555" y="300" transform="rotate(90 555 300)">${T.sea}</text>
 
           <circle cx="300" cy="300" r="80" fill="url(#xmGlow)"/>
           <!-- Trajet vers le lieu choisi -->
@@ -134,12 +186,12 @@
         </svg>
 
         <div class="xmap-title">
-          <span class="xmap-title-main">Depuis votre <em>terrasse</em>…</span>
-          <small>Nos escapades préférées</small>
+          <span class="xmap-title-main">${T.title}</span>
+          <small>${T.sub}</small>
         </div>
 
         <div class="xmap-home" style="left:50%;top:50%">
-          <span class="xmap-home-photo"><img src="images/domaine-salon.jpg" alt="" loading="lazy"></span>
+          <span class="xmap-home-photo"><img src="/images/domaine-salon.jpg" alt="" loading="lazy"></span>
           <span class="xmap-home-label">Les Jardins de l’Oustal</span>
         </div>
 
@@ -149,12 +201,12 @@
             <span class="xmap-pin-label">${p.short}</span>
           </button>`).join('')}
       </div>
-      <p class="xmap-note">Carte illustrative, pas à l’échelle · touchez un lieu pour le découvrir</p>
+      <p class="xmap-note">${T.note}</p>
     </div>
 
     <div class="xmap-backdrop" id="xmBackdrop"></div>
     <aside class="xmap-card" id="xmCard" aria-live="polite">
-      <button class="xmap-card-close" id="xmClose" type="button" aria-label="Fermer">✕</button>
+      <button class="xmap-card-close" id="xmClose" type="button" aria-label="${T.close}">✕</button>
       <div class="xmap-card-photo" id="xmPhoto"></div>
       <div class="xmap-card-body">
         <div class="xmap-card-top">
@@ -168,18 +220,18 @@
         <p class="xmap-card-hours" id="xmHours"></p>
         <p class="xmap-card-desc" id="xmDesc"></p>
         <div class="xmap-tip">
-          <span class="xmap-tip-label">Le conseil de l’Oustal</span>
+          <span class="xmap-tip-label">${T.tip}</span>
           <p id="xmTip"></p>
         </div>
         <div class="xmap-card-actions">
           <a class="xmap-go" id="xmGo" href="#" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 22 2l-9 19-2-8z"/></svg>
-            Itinéraire
+            ${T.go}
           </a>
           <div class="xmap-nav">
-            <button type="button" id="xmPrev" aria-label="Lieu précédent">‹</button>
+            <button type="button" id="xmPrev" aria-label="${T.prev}">‹</button>
             <span id="xmCount"></span>
-            <button type="button" id="xmNext" aria-label="Lieu suivant">›</button>
+            <button type="button" id="xmNext" aria-label="${T.next}">›</button>
           </div>
         </div>
       </div>
@@ -237,7 +289,7 @@
     $('xmPhoto').style.backgroundImage = `url('${p.img}')`;
     $('xmArt').innerHTML = icon(p.id);
     $('xmKm').textContent = `${p.km} km`;
-    $('xmTime').textContent = `≈ ${p.time} en voiture`;
+    $('xmTime').textContent = T.drive(p.time);
     $('xmName').textContent = p.name;
     $('xmHours').textContent = p.hours;
     $('xmDesc').textContent = p.desc;

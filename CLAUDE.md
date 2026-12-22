@@ -11,6 +11,16 @@ Site vitrine + livrets d'accueil numériques pour des cottages de location à Na
 - 5 cottages : La Falaise, Le Chalet Zen, Sous les Pins 1, Sous les Pins 2, La Bois Flottée (chacun a sa page `*.html` sur le site principal)
 - Réservation en ligne : moteur **MisterBooking** (`secure-direct-hotel-booking.com`, adresse et numéros des cottages dans `site-config.js` → `BOOKING`). Tous les boutons « Réserver » mènent à `reserver.html`, qui intègre le moteur en iframe (avec des boutons pour changer de cottage). Les boutons propres à un cottage ajoutent `?id_chambre_filtre=<numéro>` ; le formulaire de l'accueil transmet `date_deb` (JJ/MM/AAAA), `nb_nuit`, `nb_adulte`. SiteMinder (direct-book.com) n'est plus utilisé
 
+## Site en 4 langues (FR / EN / ES / NL)
+- Les pages françaises à la racine sont la **source**. `node i18n/build.js` génère `en/`, `es/`, `nl/` (même noms de fichiers) à partir de `i18n/en.json`, `es.json`, `nl.json` (« texte français » → traduction). Ne jamais modifier `en/ es/ nl/` à la main : ils sont écrasés
+- **Après toute modification d'une page française, relancer `node i18n/build.js`** : les nouveaux textes sont ajoutés aux JSON avec une traduction vide `""` (affichés en français en attendant) ; `--list` les liste. Les traduire puis relancer
+- `i18n/keep.json` : textes identiques dans toutes les langues (noms des cottages, adresse…)
+- Le script insère aussi dans les pages françaises le sélecteur de langue (`<!--lang-switch-->`) et les balises hreflang (`<!--hreflang-->`)
+- Dans les pages traduites, images/CSS/JS sont en chemins absolus (`/images/…`) et les liens entre pages restent relatifs (même dossier)
+- Textes générés en JavaScript : traduits dans le fichier lui-même selon `<html lang>` (`script.js` → `SCRIPT_I18N`, `explore-map.js` → `UI` et `PLACES_I18N`, `promo-banner.js`, bandeau `text_en`… dans `site-config.js`)
+- MisterBooking : langue du moteur via `BOOKING.langues` dans `site-config.js` (`anglais` / `espagnol` / `neerlandais`, valeurs à confirmer dans un vrai navigateur)
+- Première visite (toutes pages, toutes langues) : fenêtre « Choisissez votre langue » avec drapeaux (`script.js`, styles `.lang-pop` dans `style.css`). Choix mémorisé dans `localStorage` (`ljdoLang`), la fenêtre ne revient plus ; clic à côté / Échap = garder la langue de la page. Pour la revoir en test : `?langue=1`
+
 ## Livret d'accueil numérique (`livret.html` + `livret.css` + `livret.js`)
 Page **cachée** (non liée dans le menu, `noindex`), accessible uniquement via QR code / URL directe, format mobile uniquement même sur grand écran. PWA installable, fonctionne hors-ligne (`sw-livret.js`).
 
