@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Estate — Les Jardins de l'Oustal</title>
   <meta name="theme-color" content="#0b120b" />
-  <link rel="stylesheet" href="/style.css?v=52" />
+  <link rel="stylesheet" href="/style.css?v=53" />
   <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png?v=2" />
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
@@ -295,13 +295,6 @@
   </div>
 </section>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose">&#x2715;</button>
-  <img class="lightbox-img" id="lightboxImg" src="" alt="" />
-  <div class="lightbox-caption" id="lightboxCaption"></div>
-</div>
-
 <!-- ══ POINTS FORTS ══════════════════════ -->
 <section style="padding:6rem 2rem;background:var(--bg2);">
   <div class="container">
@@ -399,6 +392,7 @@
 </div>
 
 <script src="/script.js?v=8"></script>
+<script src="/gallery.js?v=1"></script>
 <script>
 /* ── Notre domaine en images : léger effet de profondeur au défilement (ordinateur) ── */
 (function () {
@@ -422,33 +416,16 @@
   update();
 })();
 
-/* ── Lightbox masonry ── */
+/* ── Visionneuse plein écran à faire glisser (gallery.js) ── */
 (function () {
-  const lb      = document.getElementById('lightbox');
-  const lbImg   = document.getElementById('lightboxImg');
-  const lbCap   = document.getElementById('lightboxCaption');
-  const lbClose = document.getElementById('lightboxClose');
-  if (!lb) return;
-
-  document.querySelectorAll('.masonry-item, .dmg-item, .mag-item').forEach(function (item) {
-    item.addEventListener('click', function () {
-      lbImg.src = item.dataset.src;
-      lbImg.alt = item.dataset.caption || '';
-      lbCap.textContent = item.dataset.caption || '';
-      lb.classList.add('active');
-      document.body.style.overflow = 'hidden';
+  // Chaque groupe de photos s'ouvre avec ses propres photos, on glisse de l'une à l'autre
+  ['.mag-item', '.dmg-item', '.masonry-item'].forEach(function (sel) {
+    const items = Array.prototype.slice.call(document.querySelectorAll(sel));
+    const photos = items.map(function (el) { return { src: el.dataset.src, caption: el.dataset.caption || '' }; });
+    items.forEach(function (item, i) {
+      item.addEventListener('click', function () { ljdoGallery.open(photos, i); });
     });
   });
-
-  function close() {
-    lb.classList.remove('active');
-    document.body.style.overflow = '';
-    lbImg.src = '';
-  }
-
-  lbClose.addEventListener('click', close);
-  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
 </script>
 <script src="/site-config.js?v=3"></script>

@@ -6,7 +6,7 @@
   <title>La Bois Flottée — Les Jardins de l'Oustal</title>
   <meta name="theme-color" content="#0b120b" />
   <link rel="preload" as="image" href="images/bf-hero.png" />
-  <link rel="stylesheet" href="style.css?v=52" />
+  <link rel="stylesheet" href="style.css?v=53" />
   <link rel="icon" href="favicon.ico?v=2" sizes="48x48" />
   <link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png?v=2" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
@@ -141,14 +141,6 @@
   </div>
 </div>
 
-<!-- ── LIGHTBOX ── -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lbClose">&#x2715;</button>
-  <button class="lightbox-btn lightbox-prev" id="lbPrev">&#8249;</button>
-  <img class="lightbox-img" id="lbImg" src="" alt="" />
-  <button class="lightbox-btn lightbox-next" id="lbNext">&#8250;</button>
-  <div class="lightbox-counter" id="lbCounter"></div>
-</div>
 
 <!-- ── CONTENU ── -->
 <div class="cottage-detail-body">
@@ -364,43 +356,15 @@
 </div>
 
 <script src="script.js?v=8"></script>
+<script src="gallery.js?v=1"></script>
 <script>
   const images = [
     'images/bf-1.png','images/bf-2.png',
     'images/bf-3.png','images/bf-4.png','images/bf-5.png',
     'images/bf-6.png','images/bf-7.png','images/bf-8.png'
   ];
-  const lb = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lbImg');
-  const lbCounter = document.getElementById('lbCounter');
-
-  let lbCurrent = 0;
-  function openLb(idx) {
-    lbCurrent = idx;
-    lbImg.src = images[lbCurrent];
-    lbCounter.textContent = (lbCurrent + 1) + ' / ' + images.length;
-    lb.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeLb() { lb.classList.remove('open'); document.body.style.overflow = ''; }
-  function lbGoTo(idx) {
-    lbCurrent = (idx + images.length) % images.length;
-    lbImg.src = images[lbCurrent];
-    lbCounter.textContent = (lbCurrent + 1) + ' / ' + images.length;
-  }
-
-  document.getElementById('openGalleryBtn').addEventListener('click', () => openLb(0));
-  document.getElementById('lbClose').addEventListener('click', closeLb);
-  document.getElementById('lbPrev').addEventListener('click', () => lbGoTo(lbCurrent - 1));
-  document.getElementById('lbNext').addEventListener('click', () => lbGoTo(lbCurrent + 1));
-  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
-  document.addEventListener('keydown', e => {
-    if (lb.classList.contains('open')) {
-      if (e.key === 'ArrowLeft') lbGoTo(lbCurrent - 1);
-      if (e.key === 'ArrowRight') lbGoTo(lbCurrent + 1);
-      if (e.key === 'Escape') closeLb();
-    }
-  });
+  // Visionneuse plein écran à faire glisser (gallery.js)
+  document.getElementById('openGalleryBtn').addEventListener('click', () => ljdoGallery.open(images, 0));
 </script>
 <script src="site-config.js?v=3"></script>
 <script src="promo-banner.js?v=2"></script>

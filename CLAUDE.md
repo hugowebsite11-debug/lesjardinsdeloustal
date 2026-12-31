@@ -10,6 +10,7 @@ Site vitrine + livrets d'accueil numériques pour des cottages de location à Na
 - Adresse : 21 Impasse Hélène Boucher, 11100 Narbonne
 - 5 cottages : La Falaise, Le Chalet Zen, Sous les Pins 1, Sous les Pins 2, La Bois Flottée (chacun a sa page `*.html` sur le site principal)
 - Réservation en ligne : moteur **MisterBooking** (`secure-direct-hotel-booking.com`, adresse et numéros des cottages dans `site-config.js` → `BOOKING`). Tous les boutons « Réserver » mènent à `reserver.html`, qui intègre le moteur en iframe (avec des boutons pour changer de cottage). Les boutons propres à un cottage ajoutent `?id_chambre_filtre=<numéro>` ; le formulaire de l'accueil transmet `date_deb` (JJ/MM/AAAA), `nb_nuit`, `nb_adulte`. SiteMinder (direct-book.com) n'est plus utilisé
+- Galeries photo (5 pages cottages, accueil, page Domaine) : visionneuse plein écran commune `gallery.js` → `ljdoGallery.open(photos, index)` (photos = chemins ou `{ src, caption }`). Téléphone : glisser comme l'app Photos, glisser vers le bas pour fermer, double-tap = zoom, points en bas ; ordinateur : flèches + miniatures. Styles `.pv-*` dans `style.css`
 
 ## Site en 4 langues (FR / EN / ES / NL)
 - Les pages françaises à la racine sont la **source**. `node i18n/build.js` génère `en/`, `es/`, `nl/` (même noms de fichiers) à partir de `i18n/en.json`, `es.json`, `nl.json` (« texte français » → traduction). Ne jamais modifier `en/ es/ nl/` à la main : ils sont écrasés
