@@ -260,6 +260,23 @@
       50% { transform: translateY(8px); opacity: .3; }
     }
 
+    /* ── Ordinateur : le texte ne passe jamais sous le menu ni sous le compteur ── */
+    @media (min-width: 769px) {
+      .cottage-slide { padding: 115px 0 85px; }
+    }
+    /* Écrans peu hauts (fenêtre non agrandie, portable) : contenu plus compact */
+    @media (min-width: 769px) and (max-height: 920px) {
+      .cottage-slide-num { display: none; }
+      .cottage-slide-name { font-size: clamp(2.4rem, 4.2vw, 3.4rem); margin-bottom: .8rem; }
+      .cottage-slide-name em { display: inline; }
+      .cottage-slide-desc { font-size: .9rem; line-height: 1.65; margin-bottom: 1.2rem; }
+      .cottage-slide-amenities { margin-bottom: 1.2rem; }
+      .cottage-slide-meta { margin-bottom: 1.2rem; padding: .8rem 1.3rem; }
+    }
+    @media (min-width: 769px) and (max-height: 700px) {
+      .cottage-slide-meta { display: none; }
+    }
+
     /* ── Mobile swipe ── */
     @media (max-width: 768px) {
       .cottage-slide { align-items: flex-start; }
